@@ -72,7 +72,7 @@ export async function updateBlogPostAction(
   const supabase = await createClient();
   const { data: existing } = await supabase
     .from("blog_posts")
-    .select("cover_image_url")
+    .select("cover_image_url, wide_image_url")
     .eq("id", id)
     .single();
 
@@ -82,7 +82,10 @@ export async function updateBlogPostAction(
     return { error: toFriendlyPostError(error) };
   }
 
-  if (existing && existing.cover_image_url !== values.cover_image_url) {
+  if (existing && existing.wide_image_url !== values.wide_image_url && existing.wide_image_url !== values.cover_image_url) {
+    await deleteSiteMediaIfManaged(supabase, existing.wide_image_url);
+  }
+  if (existing && existing.cover_image_url !== values.cover_image_url && existing.cover_image_url !== values.wide_image_url) {
     await deleteSiteMediaIfManaged(supabase, existing.cover_image_url);
   }
 
@@ -96,7 +99,7 @@ export async function deleteBlogPostAction(id: string): Promise<DeleteBlogPostSt
   const supabase = await createClient();
   const { data: existing } = await supabase
     .from("blog_posts")
-    .select("cover_image_url")
+    .select("cover_image_url, wide_image_url")
     .eq("id", id)
     .single();
 
@@ -107,6 +110,7 @@ export async function deleteBlogPostAction(id: string): Promise<DeleteBlogPostSt
   }
 
   if (existing) {
+    await deleteSiteMediaIfManaged(supabase, existing.wide_image_url);
     await deleteSiteMediaIfManaged(supabase, existing.cover_image_url);
   }
 

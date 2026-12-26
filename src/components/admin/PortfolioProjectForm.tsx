@@ -179,12 +179,25 @@ export function PortfolioProjectForm({
           </div>
           <MediaUploadField
             name="cover_image_url"
-            label="Kapak Görseli"
+            label="Dikey kart görseli"
             folder="portfolio"
             recommendedSize={MEDIA_RECOMMENDED_SIZES.portfolioCover.size}
             recommendedRatio={MEDIA_RECOMMENDED_SIZES.portfolioCover.ratio}
-            note="Galeri görselleri medya yönetimi aşamasında eklenecek — burada yalnızca kapak görseli yüklenir."
+            note="Dikey kartlarda gösterilir."
             initialUrl={initialValues?.cover_image_url}
+            pending={pending}
+            submitFailed={Boolean(
+              state.error || (state.fieldErrors && Object.keys(state.fieldErrors).length > 0),
+            )}
+          />
+          <MediaUploadField
+            name="wide_image_url"
+            label="Yatay kapak görseli (isteğe bağlı)"
+            folder="portfolio"
+            recommendedSize={MEDIA_RECOMMENDED_SIZES.wideCover.size}
+            recommendedRatio={MEDIA_RECOMMENDED_SIZES.wideCover.ratio}
+            note="Proje detay sayfasının üst kapağı için kullanılır. Konuyu ortada tutun. Boş bırakırsanız kart görseli kullanılır."
+            initialUrl={initialValues?.wide_image_url}
             pending={pending}
             submitFailed={Boolean(
               state.error || (state.fieldErrors && Object.keys(state.fieldErrors).length > 0),

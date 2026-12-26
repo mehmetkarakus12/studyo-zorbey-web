@@ -160,7 +160,10 @@ export function MediaUploadField({
           dragOver ? "border-accent bg-accent/5" : "border-border",
         )}
       >
-        <div className="relative size-32 shrink-0 overflow-hidden border border-border bg-muted">
+        <div className={cn(
+          "relative w-32 shrink-0 overflow-hidden border border-border bg-muted",
+          recommendedRatio === "4:5" ? "aspect-[4/5]" : recommendedRatio === "16:9" ? "aspect-video" : "aspect-square",
+        )}>
           {previewUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img

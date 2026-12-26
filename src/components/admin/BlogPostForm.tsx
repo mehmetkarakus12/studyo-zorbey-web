@@ -180,12 +180,25 @@ export function BlogPostForm({ mode, action, categories, initialValues }: BlogPo
           </div>
           <MediaUploadField
             name="cover_image_url"
-            label="Kapak Görseli"
+            label="Dikey kart görseli"
             folder="blog"
             recommendedSize={MEDIA_RECOMMENDED_SIZES.blogCover.size}
             recommendedRatio={MEDIA_RECOMMENDED_SIZES.blogCover.ratio}
-            note="Yatay görsel kullanmanız önerilir."
+            note="Dikey kartlarda gösterilir."
             initialUrl={initialValues?.cover_image_url}
+            pending={pending}
+            submitFailed={Boolean(
+              state.error || (state.fieldErrors && Object.keys(state.fieldErrors).length > 0),
+            )}
+          />
+          <MediaUploadField
+            name="wide_image_url"
+            label="Yatay kapak görseli (isteğe bağlı)"
+            folder="blog"
+            recommendedSize={MEDIA_RECOMMENDED_SIZES.wideCover.size}
+            recommendedRatio={MEDIA_RECOMMENDED_SIZES.wideCover.ratio}
+            note="Öne çıkan yazı ve yazı detay kapağı için kullanılır. Konuyu ortada tutun. Boş bırakırsanız kart görseli kullanılır."
+            initialUrl={initialValues?.wide_image_url}
             pending={pending}
             submitFailed={Boolean(
               state.error || (state.fieldErrors && Object.keys(state.fieldErrors).length > 0),

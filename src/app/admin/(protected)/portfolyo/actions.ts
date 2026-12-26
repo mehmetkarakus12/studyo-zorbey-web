@@ -77,7 +77,7 @@ export async function updatePortfolioProjectAction(
   const supabase = await createClient();
   const { data: existing } = await supabase
     .from("portfolio_projects")
-    .select("cover_image_url")
+    .select("cover_image_url, wide_image_url")
     .eq("id", id)
     .single();
 
@@ -90,7 +90,10 @@ export async function updatePortfolioProjectAction(
     return { error: toFriendlyProjectError(error) };
   }
 
-  if (existing && existing.cover_image_url !== values.cover_image_url) {
+  if (existing && existing.wide_image_url !== values.wide_image_url && existing.wide_image_url !== values.cover_image_url) {
+    await deleteSiteMediaIfManaged(supabase, existing.wide_image_url);
+  }
+  if (existing && existing.cover_image_url !== values.cover_image_url && existing.cover_image_url !== values.wide_image_url) {
     await deleteSiteMediaIfManaged(supabase, existing.cover_image_url);
   }
 
@@ -106,7 +109,7 @@ export async function deletePortfolioProjectAction(
   const supabase = await createClient();
   const { data: existing } = await supabase
     .from("portfolio_projects")
-    .select("cover_image_url")
+    .select("cover_image_url, wide_image_url")
     .eq("id", id)
     .single();
 
@@ -117,6 +120,7 @@ export async function deletePortfolioProjectAction(
   }
 
   if (existing) {
+    await deleteSiteMediaIfManaged(supabase, existing.wide_image_url);
     await deleteSiteMediaIfManaged(supabase, existing.cover_image_url);
   }
   // `portfolio_images` satırları DB CASCADE ile silindi ama bu, Storage'daki

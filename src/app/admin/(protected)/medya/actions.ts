@@ -105,7 +105,16 @@ export async function deleteMediaAction(id: string): Promise<MediaActionState> {
       .eq("og_image_url", url),
   ]);
 
+  const wideUsage = await Promise.all(
+    (["services", "portfolio_projects", "blog_posts"] as const).map((table) =>
+      supabase.from(table).select("id", { count: "exact", head: true }).eq("wide_image_url", url),
+    ),
+  );
+  if (wideUsage.some((result) => result.error)) {
+    return { error: "Yatay kapak kullanımı kontrol edilemedi." };
+  }
   const usageCount =
+    wideUsage.reduce((sum, result) => sum + (result.count ?? 0), 0) +
     (services.count ?? 0) +
     (projects.count ?? 0) +
     (galleryImages.count ?? 0) +

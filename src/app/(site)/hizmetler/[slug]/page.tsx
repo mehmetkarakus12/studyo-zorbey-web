@@ -33,7 +33,7 @@ export async function generateMetadata(
     path: `/hizmetler/${slug}`,
     fallbackTitle: service.seo_title || service.title,
     fallbackDescription: service.seo_description || service.short_description || "",
-    fallbackImage: service.image_url,
+    fallbackImage: service.wide_image_url ?? service.image_url,
   });
 }
 
@@ -74,7 +74,7 @@ export default async function ServiceDetailPage(
             yüzden `priority` bilinçli olarak KULLANILMADI.
           */}
           <DynamicMedia
-            src={service.image_url}
+            src={service.wide_image_url ?? service.image_url}
             alt={service.title}
             aspect="cinematic"
             sizes="100vw"

@@ -13,6 +13,7 @@ export type BlogPostFormValues = {
   excerpt: string | null;
   content: string | null;
   cover_image_url: string | null;
+  wide_image_url: string | null;
   seo_title: string | null;
   seo_description: string | null;
   published_at: string | null;
@@ -93,6 +94,7 @@ export function parseBlogPostFormData(formData: FormData): {
       excerpt: optionalText(formData.get("excerpt")),
       content: optionalText(formData.get("content")),
       cover_image_url: optionalText(formData.get("cover_image_url")),
+      wide_image_url: optionalText(formData.get("wide_image_url")),
       seo_title: optionalText(formData.get("seo_title")),
       seo_description: optionalText(formData.get("seo_description")),
       published_at: publishedAt,

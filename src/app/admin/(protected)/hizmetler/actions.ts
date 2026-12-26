@@ -72,7 +72,7 @@ export async function updateServiceAction(
   const supabase = await createClient();
   const { data: existing } = await supabase
     .from("services")
-    .select("image_url")
+    .select("image_url, wide_image_url")
     .eq("id", id)
     .single();
 
@@ -84,7 +84,10 @@ export async function updateServiceAction(
 
   // Görsel değiştiyse eski dosyayı temizle (yalnızca bizim yönettiğimiz
   // site-media path'i ise — bkz. deleteSiteMediaIfManaged).
-  if (existing && existing.image_url !== values.image_url) {
+  if (existing && existing.wide_image_url !== values.wide_image_url && existing.wide_image_url !== values.image_url) {
+    await deleteSiteMediaIfManaged(supabase, existing.wide_image_url);
+  }
+  if (existing && existing.image_url !== values.image_url && existing.image_url !== values.wide_image_url) {
     await deleteSiteMediaIfManaged(supabase, existing.image_url);
   }
 
@@ -98,7 +101,7 @@ export async function deleteServiceAction(id: string): Promise<DeleteServiceStat
   const supabase = await createClient();
   const { data: existing } = await supabase
     .from("services")
-    .select("image_url")
+    .select("image_url, wide_image_url")
     .eq("id", id)
     .single();
 
@@ -109,6 +112,7 @@ export async function deleteServiceAction(id: string): Promise<DeleteServiceStat
   }
 
   if (existing) {
+    await deleteSiteMediaIfManaged(supabase, existing.wide_image_url);
     await deleteSiteMediaIfManaged(supabase, existing.image_url);
   }
 

@@ -52,7 +52,7 @@ export default async function ServicesPage() {
                 >
                   <div className="relative overflow-hidden">
                     <DynamicMedia
-                      src={service.image_url}
+                      src={service.wide_image_url ?? service.image_url}
                       alt={service.title}
                       aspect="landscape"
                       sizes="(min-width: 640px) 50vw, 100vw"

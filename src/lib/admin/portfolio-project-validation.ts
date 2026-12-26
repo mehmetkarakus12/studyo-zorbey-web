@@ -12,6 +12,7 @@ export type PortfolioProjectFormValues = {
   short_description: string | null;
   description: string | null;
   cover_image_url: string | null;
+  wide_image_url: string | null;
   is_active: boolean;
   is_featured: boolean;
   sort_order: number;
@@ -84,6 +85,7 @@ export function parsePortfolioProjectFormData(formData: FormData): {
       short_description: optionalText(formData.get("short_description")),
       description: optionalText(formData.get("description")),
       cover_image_url: optionalText(formData.get("cover_image_url")),
+      wide_image_url: optionalText(formData.get("wide_image_url")),
       is_active: formData.get("is_active") === "on",
       is_featured: formData.get("is_featured") === "on",
       sort_order: Number.isFinite(sortOrderNumber) ? sortOrderNumber : 0,

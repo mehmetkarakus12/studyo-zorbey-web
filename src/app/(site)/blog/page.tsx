@@ -59,7 +59,7 @@ export default async function BlogPage() {
               >
                 <div className="overflow-hidden">
                   <DynamicMedia
-                    src={featured.cover_image_url}
+                    src={featured.wide_image_url ?? featured.cover_image_url}
                     alt={featured.title}
                     aspect="landscape"
                     sizes="(min-width: 1024px) 50vw, 100vw"

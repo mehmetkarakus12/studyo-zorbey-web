@@ -124,12 +124,25 @@ export function ServiceForm({ mode, action, initialValues }: ServiceFormProps) {
           </div>
           <MediaUploadField
             name="image_url"
-            label="Hizmet Görseli"
+            label="Dikey kart görseli"
             folder="services"
             recommendedSize={MEDIA_RECOMMENDED_SIZES.service.size}
             recommendedRatio={MEDIA_RECOMMENDED_SIZES.service.ratio}
-            note="En iyi görünüm için dikey 4:5 oranında görsel kullanın."
+            note="Dikey kartlarda gösterilir."
             initialUrl={initialValues?.image_url}
+            pending={pending}
+            submitFailed={Boolean(
+              state.error || (state.fieldErrors && Object.keys(state.fieldErrors).length > 0),
+            )}
+          />
+          <MediaUploadField
+            name="wide_image_url"
+            label="Yatay kapak görseli (isteğe bağlı)"
+            folder="services"
+            recommendedSize={MEDIA_RECOMMENDED_SIZES.wideCover.size}
+            recommendedRatio={MEDIA_RECOMMENDED_SIZES.wideCover.ratio}
+            note="Hizmetler listesindeki yatay alan ve detay kapağı için kullanılır. Konuyu ortada tutun. Boş bırakırsanız kart görseli kullanılır."
+            initialUrl={initialValues?.wide_image_url}
             pending={pending}
             submitFailed={Boolean(
               state.error || (state.fieldErrors && Object.keys(state.fieldErrors).length > 0),

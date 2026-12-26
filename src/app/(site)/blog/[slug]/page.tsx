@@ -37,7 +37,7 @@ export async function generateMetadata(
     path: `/blog/${slug}`,
     fallbackTitle: post.seo_title || post.title,
     fallbackDescription: post.seo_description || post.excerpt || "",
-    fallbackImage: post.cover_image_url,
+    fallbackImage: post.wide_image_url ?? post.cover_image_url,
     type: "article",
   });
 }
@@ -79,7 +79,7 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
       <JsonLd data={buildBreadcrumbSchema(breadcrumbItems)} />
 
       <DetailHero
-        src={post.cover_image_url}
+        src={post.wide_image_url ?? post.cover_image_url}
         alt={post.title}
         eyebrow={post.categoryName ?? "Blog"}
         title={post.title}

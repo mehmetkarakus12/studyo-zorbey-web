@@ -38,7 +38,7 @@ export async function generateMetadata(
     path: `/portfolyo/${slug}`,
     fallbackTitle: project.title,
     fallbackDescription: project.short_description || project.title,
-    fallbackImage: project.cover_image_url,
+    fallbackImage: project.wide_image_url ?? project.cover_image_url,
     type: "article",
   });
 }
@@ -75,7 +75,7 @@ export default async function PortfolioProjectPage(
       <JsonLd data={buildBreadcrumbSchema(breadcrumbItems)} />
 
       <DetailHero
-        src={project.cover_image_url}
+        src={project.wide_image_url ?? project.cover_image_url}
         alt={project.title}
         eyebrow="Portfolyo"
         title={project.title}

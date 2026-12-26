@@ -84,7 +84,8 @@ export function extractSiteMediaPath(
 export const MEDIA_RECOMMENDED_SIZES = {
   service: { size: "800 × 1000 px", ratio: "4:5" },
   portfolioCover: { size: "1000 × 1250 px", ratio: "4:5" },
-  blogCover: { size: "1600 × 900 px", ratio: "16:9" },
+  blogCover: { size: "1000 × 1250 px", ratio: "4:5" },
+  wideCover: { size: "1920 × 1080 px", ratio: "16:9" },
   hero: { size: "1200 × 1500 px", ratio: "4:5" },
   about: { size: "1000 × 1250 px", ratio: "4:5" },
   instagram: { size: "1080 × 1080 px", ratio: "1:1" },

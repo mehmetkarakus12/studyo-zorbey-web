@@ -80,6 +80,7 @@ export interface Database {
           short_description: string | null;
           description: string | null;
           image_url: string | null;
+          wide_image_url: string | null;
           icon: string | null;
           seo_title: string | null;
           seo_description: string | null;
@@ -94,6 +95,7 @@ export interface Database {
           short_description?: string | null;
           description?: string | null;
           image_url?: string | null;
+          wide_image_url?: string | null;
           icon?: string | null;
           seo_title?: string | null;
           seo_description?: string | null;
@@ -141,6 +143,7 @@ export interface Database {
           short_description: string | null;
           description: string | null;
           cover_image_url: string | null;
+          wide_image_url: string | null;
           is_featured: boolean;
           is_active: boolean;
           sort_order: number;
@@ -155,6 +158,7 @@ export interface Database {
           short_description?: string | null;
           description?: string | null;
           cover_image_url?: string | null;
+          wide_image_url?: string | null;
           is_featured?: boolean;
           is_active?: boolean;
           sort_order?: number;
@@ -267,6 +271,7 @@ export interface Database {
           excerpt: string | null;
           content: string | null;
           cover_image_url: string | null;
+          wide_image_url: string | null;
           seo_title: string | null;
           seo_description: string | null;
           published_at: string | null;
@@ -281,6 +286,7 @@ export interface Database {
           excerpt?: string | null;
           content?: string | null;
           cover_image_url?: string | null;
+          wide_image_url?: string | null;
           seo_title?: string | null;
           seo_description?: string | null;
           published_at?: string | null;
