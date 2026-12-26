@@ -105,6 +105,12 @@ export async function deleteMediaAction(id: string): Promise<MediaActionState> {
       .eq("og_image_url", url),
   ]);
 
+  const branding = await supabase.from("site_settings").select("value")
+    .in("key", ["menu_logo_url", "favicon_url"]);
+  if (branding.error || branding.data.some((row) => row.value === url)) {
+    return { error: "Logo ve favicon ayarlarını kontrol edin. Kullanılan dosya silinemez." };
+  }
+
   const wideUsage = await Promise.all(
     (["services", "portfolio_projects", "blog_posts"] as const).map((table) =>
       supabase.from(table).select("id", { count: "exact", head: true }).eq("wide_image_url", url),

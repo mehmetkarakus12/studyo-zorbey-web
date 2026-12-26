@@ -8,11 +8,11 @@ import { getSiteSettings } from "@/lib/data/site-settings";
  * çekip prop olarak aşağı geçiriyoruz.
  */
 export async function Header() {
-  const { social } = await getSiteSettings();
+  const { social, menuLogo } = await getSiteSettings();
   const socialLinks = [
     { label: "Instagram", href: social.instagramUrl, icon: "instagram" as const },
     { label: "WhatsApp", href: social.whatsappUrl, icon: "whatsapp" as const },
   ];
 
-  return <HeaderClient socialLinks={socialLinks} />;
+  return <HeaderClient menuLogo={menuLogo} socialLinks={socialLinks} />;
 }

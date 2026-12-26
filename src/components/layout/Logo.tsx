@@ -1,6 +1,8 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 type LogoProps = {
+  src?: string | null;
   size?: "sm" | "md" | "lg";
   tone?: "dark" | "light";
   className?: string;
@@ -12,13 +14,24 @@ const sizeClasses: Record<NonNullable<LogoProps["size"]>, string> = {
   lg: "text-2xl sm:text-3xl",
 };
 
-/**
- * Gerçek Stüdyo Zorbey logosu henüz teslim edilmedi.
- * Bu bileşen, logo dosyası eklenene kadar marka kimliğini taşıyan
- * geçici bir tipografik logotype görevi görür — logo geldiğinde
- * yalnızca bu component güncellenecek, kullanım yerleri değişmeyecek.
- */
-export function Logo({ size = "md", tone = "dark", className }: LogoProps) {
+export function Logo({ src, size = "md", tone = "dark", className }: LogoProps) {
+  if (src) {
+    return (
+      <Image
+        src={src}
+        alt="Stüdyo Zorbey"
+        width={200}
+        height={60}
+        unoptimized
+        className={cn(
+          "max-w-[38vw] object-contain object-left",
+          size === "sm" ? "h-10 w-32" : "h-14 w-40",
+          tone === "light" && "drop-shadow-[0_0_3px_rgba(255,255,255,0.7)]",
+          className,
+        )}
+      />
+    );
+  }
   return (
     <span
       className={cn(

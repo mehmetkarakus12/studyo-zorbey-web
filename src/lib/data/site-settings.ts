@@ -27,6 +27,8 @@ export type PublicHeroContent = {
 export type PublicSiteSettings = {
   contactInfo: PublicContactInfo;
   social: PublicSocialLinks;
+  menuLogo: string | null;
+  favicon: string | null;
   footerText: string | null;
   hero: PublicHeroContent;
 };
@@ -110,6 +112,8 @@ export const getSiteSettings = cache(async (): Promise<PublicSiteSettings> => {
       instagramUrl: toSafeUrl(values.instagram_url ?? null),
       whatsappUrl: toWhatsAppUrl(values.whatsapp ?? null),
     },
+    menuLogo: toSafeUrl(values.menu_logo_url),
+    favicon: toSafeUrl(values.favicon_url),
     footerText: values.footer_text ?? siteConfig.description,
     hero: {
       title: values.hero_title ?? null,

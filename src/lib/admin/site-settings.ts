@@ -6,6 +6,8 @@
  * sonraki bir paketinde okuyacak (bu pakette henüz okumuyor).
  */
 export const SITE_SETTINGS_TEXT_KEYS = [
+  "menu_logo_url",
+  "favicon_url",
   "phone",
   "email",
   "whatsapp",

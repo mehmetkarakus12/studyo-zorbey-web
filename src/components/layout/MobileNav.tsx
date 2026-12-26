@@ -16,12 +16,13 @@ type SocialLinkItem = {
 };
 
 type MobileNavProps = {
+  menuLogo: string | null;
   open: boolean;
   socialLinks: SocialLinkItem[];
   onClose: () => void;
 };
 
-export function MobileNav({ open, socialLinks, onClose }: MobileNavProps) {
+export function MobileNav({ menuLogo, open, socialLinks, onClose }: MobileNavProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -83,7 +84,7 @@ export function MobileNav({ open, socialLinks, onClose }: MobileNavProps) {
         )}
       >
         <div className="flex items-center justify-between">
-          <Logo size="sm" />
+          <Logo src={menuLogo} size="sm" />
           <button
             ref={closeButtonRef}
             type="button"

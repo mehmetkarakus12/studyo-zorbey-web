@@ -17,10 +17,11 @@ type SocialLinkItem = {
 };
 
 type HeaderClientProps = {
+  menuLogo: string | null;
   socialLinks: SocialLinkItem[];
 };
 
-export function HeaderClient({ socialLinks }: HeaderClientProps) {
+export function HeaderClient({ menuLogo, socialLinks }: HeaderClientProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -55,7 +56,7 @@ export function HeaderClient({ socialLinks }: HeaderClientProps) {
             aria-label="Stüdyo Zorbey — Ana Sayfa"
             className="shrink-0"
           >
-            <Logo size={solid ? "sm" : "md"} tone={solid ? "dark" : "light"} />
+            <Logo src={menuLogo} size={solid ? "sm" : "md"} tone={solid ? "dark" : "light"} />
           </Link>
 
           <nav
@@ -114,6 +115,7 @@ export function HeaderClient({ socialLinks }: HeaderClientProps) {
       </Container>
 
       <MobileNav
+          menuLogo={menuLogo}
         open={menuOpen}
         socialLinks={socialLinks}
         onClose={() => {

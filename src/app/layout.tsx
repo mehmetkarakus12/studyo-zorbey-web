@@ -1,3 +1,4 @@
+import { getSiteSettings } from "@/lib/data/site-settings";
 import type { Metadata } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import { siteConfig } from "@/config/site";
@@ -17,7 +18,7 @@ const manrope = Manrope({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: `${siteConfig.brandName} | ${siteConfig.positioning}`,
@@ -44,6 +45,11 @@ export const metadata: Metadata = {
     follow: true,
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { favicon } = await getSiteSettings();
+  return { ...baseMetadata, icons: { icon: favicon ?? "/icon" } };
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

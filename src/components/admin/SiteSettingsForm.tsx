@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { MediaUploadField } from "@/components/admin/MediaUploadField";
+import { useActionState, useState } from "react";
 import { Label } from "@/components/ui/Label";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
@@ -21,6 +22,8 @@ type SiteSettingsFormProps = {
 const initialState: SiteSettingsActionState = {};
 
 export function SiteSettingsForm({ action, values, workingHours }: SiteSettingsFormProps) {
+  const [logoBusy, setLogoBusy] = useState(false);
+  const [iconBusy, setIconBusy] = useState(false);
   const [state, formAction, pending] = useActionState(action, initialState);
 
   return (
@@ -43,6 +46,37 @@ export function SiteSettingsForm({ action, values, workingHours }: SiteSettingsF
           Site ayarları kaydedildi.
         </p>
       )}
+
+      <AdminSection title="Menü logosu ve favicon">
+        <div className="grid gap-6">
+          <MediaUploadField
+            key={values.menu_logo_url ?? "logo"}
+            name="menu_logo_url"
+            label="Menü logosu"
+            folder="general"
+            recommendedSize="600 × 180 px"
+            recommendedRatio="10:3"
+            note="Masaüstü ve mobil menü için şeffaf arka planlı PNG önerilir. Kaldırırsanız site adı görünür."
+            initialUrl={values.menu_logo_url}
+            pending={pending}
+            onBusy={setLogoBusy}
+            submitFailed={Boolean(state.error)}
+          />
+          <MediaUploadField
+            key={"icon-" + values.favicon_url}
+            name="favicon_url"
+            label="Favicon (sekme simgesi)"
+            folder="general"
+            recommendedSize="512 × 512 px"
+            recommendedRatio="1:1"
+            note="Kare PNG önerilir. Kaldırırsanız varsayılan Z simgesi görünür."
+            initialUrl={values.favicon_url}
+            pending={pending}
+            onBusy={setIconBusy}
+            submitFailed={Boolean(state.error)}
+          />
+        </div>
+      </AdminSection>
 
       <AdminSection title="İletişim Bilgileri">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -171,7 +205,7 @@ export function SiteSettingsForm({ action, values, workingHours }: SiteSettingsF
       </AdminSection>
 
       <div className="flex flex-wrap gap-3 border-t border-border pt-8">
-        <Button type="submit" loading={pending}>
+        <Button type="submit" disabled={logoBusy || iconBusy} loading={pending}>
           Ayarları Kaydet
         </Button>
       </div>

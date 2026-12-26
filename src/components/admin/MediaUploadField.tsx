@@ -27,6 +27,7 @@ type MediaUploadFieldProps = {
   /** `useActionState`'in `pending` değeri — başarısız bir kayıttan sonra
    * bu oturumda yüklenmiş ama hiç DB'ye bağlanmamış "orphan" dosyayı
    * otomatik temizlemek için izlenir. */
+  onBusy?: (busy: boolean) => void;
   pending?: boolean;
   /** Son submit denemesi hata ile mi sonuçlandı (alan hatası ya da genel
    * hata) — `pending` true'dan false'a düştüğünde bu true ise ve bu alan
@@ -43,6 +44,7 @@ export function MediaUploadField({
   recommendedRatio,
   initialUrl,
   note,
+  onBusy,
   pending,
   submitFailed,
 }: MediaUploadFieldProps) {
@@ -75,6 +77,7 @@ export function MediaUploadField({
   }, [pending, submitFailed]);
 
   async function handleFile(file: File) {
+    if (pending || status === "uploading") return;
     const validationError = validateImageFile(file);
     if (validationError) {
       setError(validationError);
@@ -82,6 +85,7 @@ export function MediaUploadField({
     }
 
     setError(null);
+    onBusy?.(true);
     setStatus("uploading");
     setPreviewUrl(URL.createObjectURL(file));
 
@@ -91,6 +95,7 @@ export function MediaUploadField({
       .from(SITE_MEDIA_BUCKET)
       .upload(path, file, { contentType: file.type, upsert: false });
 
+    onBusy?.(false);
     if (uploadError) {
       setStatus("error");
       setError("Görsel yüklenirken bir hata oluştu.");
@@ -116,6 +121,7 @@ export function MediaUploadField({
   }
 
   function handleRemove() {
+    if (pending || status === "uploading") return;
     if (uploadedPath) {
       const supabase = createClient();
       supabase.storage
@@ -162,14 +168,14 @@ export function MediaUploadField({
       >
         <div className={cn(
           "relative w-32 shrink-0 overflow-hidden border border-border bg-muted",
-          recommendedRatio === "4:5" ? "aspect-[4/5]" : recommendedRatio === "16:9" ? "aspect-video" : "aspect-square",
+          recommendedRatio === "10:3" ? "aspect-[10/3]" : recommendedRatio === "4:5" ? "aspect-[4/5]" : recommendedRatio === "16:9" ? "aspect-video" : "aspect-square",
         )}>
           {previewUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={previewUrl}
               alt={`${label} önizleme`}
-              className="size-full object-cover"
+              className={cn("size-full", (name === "menu_logo_url" || name === "favicon_url") ? "object-contain" : "object-cover")}
             />
           ) : (
             <div className="flex size-full items-center justify-center text-muted-foreground">

@@ -1,5 +1,8 @@
 "use server";
 
+import { extractSiteMediaPath } from "@/lib/admin/media-upload";
+
+
 import { revalidatePath } from "next/cache";
 import { requireAdminSession } from "@/lib/supabase/admin-auth";
 import { createClient } from "@/lib/supabase/server";
@@ -22,6 +25,13 @@ export async function updateSiteSettingsAction(
 ): Promise<SiteSettingsActionState> {
   await requireAdminSession();
 
+  for (const key of ["menu_logo_url", "favicon_url"]) {
+    const url = textValue(formData, key);
+    if (url && !/^general\/[a-z0-9-]+\.(png|jpg|webp)$/i.test(extractSiteMediaPath(url) ?? "")) {
+      return { error: "Logo veya favicon dosyası geçersiz. Lütfen yeniden yükleyin." };
+    }
+  }
+
   const workingHours: WorkingHours = {};
   for (const day of WORKING_HOURS_DAYS) {
     const value = textValue(formData, `working_hours_${day.key}`);
@@ -43,6 +53,6 @@ export async function updateSiteSettingsAction(
     return { error: "Site ayarları kaydedilirken bir hata oluştu." };
   }
 
-  revalidatePath("/admin/ayarlar");
+  revalidatePath("/", "layout");
   return { success: true };
 }
