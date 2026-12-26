@@ -14,15 +14,21 @@ export function ClipSource({initial,onBusy,pending}:{initial?:Tables<"videos">;o
   const [error,setError] = useState("");
   async function upload(file:File){
     setError("");
-    if(file.type !== "video/mp4" || !file.size || file.size>52428800){
-      setError("En fazla 50 MB boyutunda bir MP4 seçin.");return;
+    if(file.type !== "video/mp4" || !file.size){
+      setError("Geçerli bir MP4 dosyası seçin.");return;
     }
     setBusy(true); onBusy(true);
     try {
       const storage = createClient().storage.from("clips");
       const path = crypto.randomUUID()+".mp4";
       const result = await storage.upload(path,file,{contentType:"video/mp4"});
-      if(result.error) throw result.error;
+      if (result.error) {
+        if (result.error.status === 413 || /too large|maximum allowed size|entitytoolarge|payload too big/i.test(result.error.message)) {
+          setError("Dosya, depolama planının yükleme sınırını aşıyor. Klip kaynağından YouTube veya Vimeo seçip bağlantıyı yapıştırabilirsiniz.");
+          return;
+        }
+        throw result.error;
+      }
       const old = localClip.exec(url);
       setUrl("/klip-dosya/"+path);
       if(old && url!==initial?.video_url) await storage.remove([old[1]]);
@@ -45,10 +51,10 @@ export function ClipSource({initial,onBusy,pending}:{initial?:Tables<"videos">;o
     </div>
     <div className="flex flex-col gap-3 sm:col-span-2">
       {type==="mp4" && <>
-        <Label htmlFor="clip-upload">MP4 yükle · En fazla 50 MB</Label>
+        <Label htmlFor="clip-upload">MP4 yükle</Label>
         <input id="clip-upload" type="file" accept="video/mp4,.mp4" disabled={busy||pending} className="border border-border p-3 text-sm file:mr-4 file:cursor-pointer"
           onChange={e=>{const file=e.target.files?.[0];e.target.value="";if(file) void upload(file)}}/>
-        <p role="status" className="text-sm">{busy?"Yükleniyor…":localClip.test(url)?"Dosya yüklendi. Yayınlamak için formu kaydedin.":"Büyük klipler için YouTube bağlantısı kullanabilirsiniz."}</p>
+        <p role="status" className="text-sm">{busy?"Yükleniyor…":localClip.test(url)?"Dosya yüklendi. Yayınlamak için formu kaydedin.":"Dosya boyutu depolama planınıza bağlıdır. Büyük klipler için YouTube bağlantısı da kullanabilirsiniz."}</p>
         {error && <p role="alert" className="text-red-700">{error}</p>}
       </>}
       {localClip.test(url) ? <input type="hidden" name="video_url" value={url}/> : <>
