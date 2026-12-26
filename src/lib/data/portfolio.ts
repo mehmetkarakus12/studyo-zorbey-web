@@ -4,6 +4,7 @@ import type { Tables } from "@/types/database";
 
 export type PublicPortfolioCategory = Tables<"portfolio_categories">;
 export type PublicPortfolioProject = Tables<"portfolio_projects"> & {
+  photos: {src:string; alt:string | null}[];
   categoryName: string | null;
 };
 export type PublicPortfolioImage = Tables<"portfolio_images">;
@@ -41,8 +42,19 @@ async function attachCategoryNames(
     }
   }
 
+  const { data: images } = await supabase.from("portfolio_images")
+    .select("project_id,image_url,alt_text")
+    .in("project_id", projects.map(p => p.id))
+    .order("sort_order");
+  const byProject = new Map<string, PublicPortfolioProject["photos"]>();
+  for (const image of images ?? []) {
+    const list = byProject.get(image.project_id) ?? [];
+    list.push({src:image.image_url, alt:image.alt_text});
+    byProject.set(image.project_id,list);
+  }
   return projects.map((project) => ({
     ...project,
+    photos: byProject.get(project.id) ?? [],
     categoryName: project.category_id ? (categoryNames.get(project.category_id) ?? null) : null,
   }));
 }

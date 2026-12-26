@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { getActiveServices } from "@/lib/data/services";
-import { getActivePortfolioProjects } from "@/lib/data/portfolio";
 import { getPublishedBlogPosts } from "@/lib/data/blog";
 
 export const revalidate = 3600;
@@ -84,9 +83,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const [services, portfolioProjects, blogPosts] = await Promise.all([
+  const [services, blogPosts] = await Promise.all([
     getActiveServices(),
-    getActivePortfolioProjects(),
     getPublishedBlogPosts(),
   ]);
 
@@ -97,13 +95,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  const portfolioRoutes: MetadataRoute.Sitemap = portfolioProjects.map((project) => ({
-    url: `${base}/portfolyo/${project.slug}`,
-    lastModified: new Date(project.updated_at),
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
   const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${base}/blog/${post.slug}`,
     lastModified: new Date(post.published_at ?? post.updated_at),
@@ -111,5 +102,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...portfolioRoutes, ...blogRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...blogRoutes];
 }

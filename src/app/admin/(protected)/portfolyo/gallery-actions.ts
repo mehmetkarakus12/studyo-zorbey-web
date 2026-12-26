@@ -36,6 +36,8 @@ export async function addPortfolioGalleryImageAction(
     return { error: "Görsel eklenirken bir hata oluştu." };
   }
 
+  revalidatePath("/");
+  revalidatePath("/portfolyo");
   revalidatePath(`/admin/portfolyo/${projectId}/duzenle`);
   return {};
 }
@@ -62,6 +64,8 @@ export async function deletePortfolioGalleryImageAction(
     await deleteSiteMediaIfManaged(supabase, existing.image_url);
   }
 
+  revalidatePath("/");
+  revalidatePath("/portfolyo");
   revalidatePath(`/admin/portfolyo/${projectId}/duzenle`);
   return {};
 }
@@ -81,6 +85,8 @@ export async function updatePortfolioGalleryAltTextAction(
 
   if (error) return { error: "Alt metin kaydedilirken bir hata oluştu." };
 
+  revalidatePath("/");
+  revalidatePath("/portfolyo");
   revalidatePath(`/admin/portfolyo/${projectId}/duzenle`);
   return {};
 }
@@ -131,6 +137,8 @@ export async function movePortfolioGalleryImageAction(
     return { error: "Sıralama güncellenirken bir hata oluştu." };
   }
 
+  revalidatePath("/");
+  revalidatePath("/portfolyo");
   revalidatePath(`/admin/portfolyo/${projectId}/duzenle`);
   return {};
 }

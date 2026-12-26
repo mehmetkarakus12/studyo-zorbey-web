@@ -57,7 +57,11 @@ export async function createPortfolioProjectAction(
     return { error: toFriendlyProjectError(error) };
   }
 
+  revalidatePath("/");
+  revalidatePath("/portfolyo");
   revalidatePath("/admin/portfolyo");
+  revalidatePath("/");
+  revalidatePath("/portfolyo");
   revalidatePath("/admin");
   redirect("/admin/portfolyo");
 }
@@ -97,6 +101,8 @@ export async function updatePortfolioProjectAction(
     await deleteSiteMediaIfManaged(supabase, existing.cover_image_url);
   }
 
+  revalidatePath("/");
+  revalidatePath("/portfolyo");
   revalidatePath("/admin/portfolyo");
   redirect("/admin/portfolyo");
 }
@@ -129,7 +135,11 @@ export async function deletePortfolioProjectAction(
   // Storage cleanup sayılmaz").
   await deleteSiteMediaFolderIfManaged(supabase, `portfolio/${id}/gallery`);
 
+  revalidatePath("/");
+  revalidatePath("/portfolyo");
   revalidatePath("/admin/portfolyo");
+  revalidatePath("/");
+  revalidatePath("/portfolyo");
   revalidatePath("/admin");
   return {};
 }

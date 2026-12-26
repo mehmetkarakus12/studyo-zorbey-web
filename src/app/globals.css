@@ -101,3 +101,5 @@
     scroll-behavior: auto !important;
   }
 }
+
+html:has(dialog[open]) { overflow: hidden; }

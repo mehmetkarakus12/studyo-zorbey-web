@@ -196,7 +196,7 @@ export function PortfolioProjectForm({
             folder="portfolio"
             recommendedSize={MEDIA_RECOMMENDED_SIZES.wideCover.size}
             recommendedRatio={MEDIA_RECOMMENDED_SIZES.wideCover.ratio}
-            note="Proje detay sayfasının üst kapağı için kullanılır. Konuyu ortada tutun. Boş bırakırsanız kart görseli kullanılır."
+            note="Yatay görsel, galeride dikey kart görselinden sonra gösterilir."
             initialUrl={initialValues?.wide_image_url}
             pending={pending}
             submitFailed={Boolean(
