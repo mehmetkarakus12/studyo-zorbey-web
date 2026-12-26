@@ -40,7 +40,7 @@ export const adminNavGroups: AdminNavGroup[] = [
     items: [
       { label: "Hizmetler", href: "/admin/hizmetler", icon: Camera },
       { label: "Portfolyo", href: "/admin/portfolyo", icon: Images },
-      { label: "Videolar", href: "/admin/videolar", icon: Video },
+      { label: "Kliplerimiz", href: "/admin/videolar", icon: Video },
       { label: "Blog", href: "/admin/blog", icon: Newspaper },
     ],
   },

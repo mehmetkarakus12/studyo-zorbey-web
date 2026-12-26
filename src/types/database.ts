@@ -222,6 +222,7 @@ export interface Database {
           description: string | null;
           thumbnail_url: string | null;
           video_url: string;
+          category: "dugun" | "nisan";
           video_type: VideoType;
           is_featured: boolean;
           is_active: boolean;
@@ -234,6 +235,7 @@ export interface Database {
           description?: string | null;
           thumbnail_url?: string | null;
           video_url: string;
+          category?: "dugun" | "nisan";
           video_type?: VideoType;
           is_featured?: boolean;
           is_active?: boolean;

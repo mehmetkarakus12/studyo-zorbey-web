@@ -34,3 +34,13 @@ export const getFeaturedActiveVideo = cache(async (): Promise<PublicVideo | null
 
   return anyActive ?? null;
 });
+
+export const getClips = cache(async (home=false): Promise<PublicVideo[]> => {
+  let query = createPublicClient().from("videos").select("*").eq("is_active",true);
+  if (home) query = query.order("is_featured",{ascending:false});
+  else query = query.order("sort_order",{ascending:true});
+  query = query.order("created_at",{ascending:false});
+  const {data,error} = await (home ? query.limit(3) : query);
+  if (error) throw new Error("Klip listesi alınamadı.");
+  return data ?? [];
+});

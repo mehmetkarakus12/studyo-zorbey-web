@@ -71,7 +71,7 @@ export function VideosTable({ videos }: { videos: Tables<"videos">[] }) {
                   )}
                 </div>
               </td>
-              <td className="px-4 py-3 font-medium text-foreground">{video.title}</td>
+              <td className="px-4 py-3 font-medium text-foreground">{video.title}<div className="text-xs text-muted-foreground">{video.category === "nisan" ? "Nişan" : "Düğün"}</div></td>
               <td className="px-4 py-3 text-muted-foreground">
                 {VIDEO_TYPE_LABELS[video.video_type] ?? video.video_type}
               </td>

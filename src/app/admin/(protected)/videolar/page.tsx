@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
-  title: "Videolar",
+  title: "Kliplerimiz",
   robots: { index: false, follow: false },
 };
 
@@ -21,12 +21,12 @@ export default async function AdminVideosPage() {
   return (
     <div className="flex flex-col gap-8">
       <AdminPageHeader
-        title="Videolar"
+        title="Kliplerimiz"
         description="Web sitesinde gösterilen video içeriklerini yönetin."
         action={
           <Button href="/admin/videolar/yeni">
             <Plus className="size-4" aria-hidden />
-            Yeni Video
+            Yeni Klip
           </Button>
         }
       />
@@ -42,7 +42,7 @@ export default async function AdminVideosPage() {
           icon={VideoIcon}
           title="Henüz video eklenmemiş."
           description="Videolar eklendiğinde başlık, kaynak (YouTube/Vimeo/harici URL), kapak görseli ve öne çıkarma durumuyla birlikte burada listelenecek."
-          action={<Button href="/admin/videolar/yeni">Yeni Video</Button>}
+          action={<Button href="/admin/videolar/yeni">Yeni Klip</Button>}
         />
       )}
     </div>

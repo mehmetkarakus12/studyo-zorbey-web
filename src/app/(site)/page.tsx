@@ -12,7 +12,7 @@ import { TrustStrip } from "@/components/sections/TrustStrip";
 import { FeaturedServices } from "@/components/sections/FeaturedServices";
 import { FeaturedPortfolio } from "@/components/sections/FeaturedPortfolio";
 import { AboutPreview } from "@/components/sections/AboutPreview";
-import { CinematicVideo } from "@/components/sections/CinematicVideo";
+import { HomeClips } from "@/components/sections/HomeClips";
 import { Process } from "@/components/sections/Process";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { BlogPreview } from "@/components/sections/BlogPreview";
@@ -44,7 +44,7 @@ export default async function HomePage() {
       <FeaturedServices />
       <FeaturedPortfolio />
       <AboutPreview />
-      <CinematicVideo />
+      <HomeClips />
       <Process />
       <Testimonials />
       <BlogPreview />

@@ -1,5 +1,6 @@
 "use server";
 
+import { localClip } from "@/lib/clips";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdminSession } from "@/lib/supabase/admin-auth";
@@ -45,6 +46,8 @@ export async function createVideoAction(
     return { error: toFriendlyVideoError(error) };
   }
 
+  revalidatePath("/");
+  revalidatePath("/klipler");
   revalidatePath("/admin/videolar");
   redirect("/admin/videolar");
 }
@@ -64,7 +67,7 @@ export async function updateVideoAction(
   const supabase = await createClient();
   const { data: existing } = await supabase
     .from("videos")
-    .select("thumbnail_url")
+    .select("thumbnail_url, video_url")
     .eq("id", id)
     .single();
 
@@ -74,10 +77,13 @@ export async function updateVideoAction(
     return { error: toFriendlyVideoError(error) };
   }
 
+  if (existing && existing.video_url !== values.video_url) await removeUnusedClip(existing.video_url);
   if (existing && existing.thumbnail_url !== values.thumbnail_url) {
     await deleteSiteMediaIfManaged(supabase, existing.thumbnail_url);
   }
 
+  revalidatePath("/");
+  revalidatePath("/klipler");
   revalidatePath("/admin/videolar");
   redirect("/admin/videolar");
 }
@@ -88,7 +94,7 @@ export async function deleteVideoAction(id: string): Promise<DeleteVideoState> {
   const supabase = await createClient();
   const { data: existing } = await supabase
     .from("videos")
-    .select("thumbnail_url")
+    .select("thumbnail_url, video_url")
     .eq("id", id)
     .single();
 
@@ -99,9 +105,20 @@ export async function deleteVideoAction(id: string): Promise<DeleteVideoState> {
   }
 
   if (existing) {
+    await removeUnusedClip(existing.video_url);
     await deleteSiteMediaIfManaged(supabase, existing.thumbnail_url);
   }
 
+  revalidatePath("/");
+  revalidatePath("/klipler");
   revalidatePath("/admin/videolar");
   return {};
+}
+
+async function removeUnusedClip(url:string) {
+  const path = localClip.exec(url)?.[1];
+  if (!path) return;
+  const client = await createClient();
+  const {count} = await client.from("videos").select("id",{head:true,count:"exact"}).eq("video_url",url);
+  if (count===0) await client.storage.from("clips").remove([path]);
 }

@@ -1,9 +1,11 @@
+import { playerUrl } from "@/lib/clips";
 import { SLUG_PATTERN } from "@/lib/admin/service-validation";
 
 const VIDEO_TYPES = ["youtube", "vimeo", "mp4", "other"] as const;
 export type VideoTypeValue = (typeof VIDEO_TYPES)[number];
 
 export type VideoFormValues = {
+  category: "dugun" | "nisan";
   title: string;
   slug: string;
   description: string | null;
@@ -24,29 +26,6 @@ function optionalText(value: FormDataEntryValue | null): string | null {
   return text.length > 0 ? text : null;
 }
 
-/**
- * Yalnızca `http:`/`https:` şemalarını kabul eder — `javascript:`, `data:`
- * ve benzeri güvenli olmayan şemaları reddeder. YouTube (watch/youtu.be/
- * shorts) ve Vimeo dahil her normal web bağlantısı bu genel kontrolden
- * geçer; platforma özel bir regex ile daraltılmadı (istenmeyen formatları
- * yanlışlıkla reddetmemek için).
- */
-function isSafeVideoUrl(value: string): boolean {
-  try {
-    const url = new URL(value);
-    return url.protocol === "http:" || url.protocol === "https:";
-  } catch {
-    return false;
-  }
-}
-
-/**
- * `videos` şemasıyla birebir eşleşir (bkz.
- * supabase/migrations/20260910120500_videos.sql). Şemada `seo_title`/
- * `seo_description` YOK — bu yüzden burada da yönetilmiyor. `video_type`
- * DB'de `check (video_type in ('youtube','vimeo','mp4','other'))` ile
- * sınırlı, burada aynı dört değerle doğrulanır.
- */
 export function parseVideoFormData(formData: FormData): {
   values: VideoFormValues;
   errors: VideoFieldErrors;
@@ -62,6 +41,8 @@ export function parseVideoFormData(formData: FormData): {
 
   const errors: VideoFieldErrors = {};
 
+  const category = formData.get("category");
+  if(category !== "dugun" && category !== "nisan") errors.video_type = "Düğün veya nişan seçin.";
   if (!title) {
     errors.title = "Video başlığı boş olamaz.";
   }
@@ -75,8 +56,8 @@ export function parseVideoFormData(formData: FormData): {
 
   if (!videoUrl) {
     errors.video_url = "Video bağlantısı boş olamaz.";
-  } else if (!isSafeVideoUrl(videoUrl)) {
-    errors.video_url = "Geçerli bir video bağlantısı giriniz.";
+  } else if (!playerUrl(videoUrl, videoTypeRaw)) {
+    errors.video_url = "Seçtiğiniz kaynağa uygun bir YouTube, Vimeo veya MP4 bağlantısı girin.";
   }
 
   let videoType: VideoTypeValue = "youtube";
@@ -92,6 +73,7 @@ export function parseVideoFormData(formData: FormData): {
 
   return {
     values: {
+      category: category === "nisan" ? "nisan" : "dugun",
       title,
       slug,
       description: optionalText(formData.get("description")),

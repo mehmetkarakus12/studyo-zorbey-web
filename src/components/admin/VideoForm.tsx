@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 import { Label } from "@/components/ui/Label";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
-import { Select } from "@/components/ui/Select";
+import { ClipSource } from "./ClipSource";
 import { Button } from "@/components/ui/Button";
 import { AdminSection } from "@/components/admin/AdminSection";
 import { AdminToggleField } from "@/components/admin/AdminToggleField";
@@ -28,6 +28,8 @@ const initialState: VideoActionState = {};
 export function VideoForm({ mode, action, initialValues }: VideoFormProps) {
   const [state, formAction, pending] = useActionState(action, initialState);
 
+  const [busy,setBusy] = useState(false);
+  const [coverBusy,setCoverBusy] = useState(false);
   const [slug, setSlug] = useState(initialValues?.slug ?? "");
   const [slugTouched, setSlugTouched] = useState(mode === "edit");
 
@@ -52,7 +54,7 @@ export function VideoForm({ mode, action, initialValues }: VideoFormProps) {
       <AdminSection title="Temel Bilgiler">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="video-title">Video Başlığı</Label>
+            <Label htmlFor="video-title">Çiftin isimleri</Label>
             <Input
               id="video-title"
               name="title"
@@ -97,53 +99,8 @@ export function VideoForm({ mode, action, initialValues }: VideoFormProps) {
             )}
           </div>
 
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="video-type">Video Türü</Label>
-            <Select
-              id="video-type"
-              name="video_type"
-              defaultValue={initialValues?.video_type ?? "youtube"}
-              aria-invalid={Boolean(state.fieldErrors?.video_type)}
-              aria-describedby={
-                state.fieldErrors?.video_type ? "video-type-error" : undefined
-              }
-            >
-              <option value="youtube">YouTube</option>
-              <option value="vimeo">Vimeo</option>
-              <option value="mp4">MP4</option>
-              <option value="other">Diğer</option>
-            </Select>
-            {state.fieldErrors?.video_type && (
-              <p id="video-type-error" role="alert" className="text-xs text-red-700">
-                {state.fieldErrors.video_type}
-              </p>
-            )}
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="video-url">Video URL</Label>
-            <Input
-              id="video-url"
-              name="video_url"
-              type="url"
-              required
-              placeholder="https://www.youtube.com/watch?v=..."
-              defaultValue={initialValues?.video_url}
-              aria-invalid={Boolean(state.fieldErrors?.video_url)}
-              aria-describedby={
-                state.fieldErrors?.video_url ? "video-url-error" : "video-url-hint"
-              }
-            />
-            {state.fieldErrors?.video_url ? (
-              <p id="video-url-error" role="alert" className="text-xs text-red-700">
-                {state.fieldErrors.video_url}
-              </p>
-            ) : (
-              <p id="video-url-hint" className="text-xs text-muted-foreground">
-                YouTube, Vimeo veya doğrudan video bağlantısı yapıştırabilirsiniz.
-              </p>
-            )}
-          </div>
+          <ClipSource initial={initialValues} onBusy={setBusy} pending={pending} />
+          {(state.fieldErrors?.video_url || state.fieldErrors?.video_type) && <p role="alert" className="text-red-700">{state.fieldErrors.video_url || state.fieldErrors.video_type}</p>}
         </div>
       </AdminSection>
 
@@ -159,6 +116,7 @@ export function VideoForm({ mode, action, initialValues }: VideoFormProps) {
             />
           </div>
           <MediaUploadField
+            onBusy={setCoverBusy}
             name="thumbnail_url"
             label="Video Kapak Görseli"
             folder="video"
@@ -186,7 +144,7 @@ export function VideoForm({ mode, action, initialValues }: VideoFormProps) {
             <AdminToggleField
               name="is_featured"
               label="Öne Çıkan"
-              description="Öne çıkan videolar arasında gösterilebilir."
+              description="Ana sayfadaki üç klip arasında öncelik kazanır."
               defaultChecked={initialValues?.is_featured ?? false}
             />
           </div>
@@ -215,8 +173,8 @@ export function VideoForm({ mode, action, initialValues }: VideoFormProps) {
       </AdminSection>
 
       <div className="flex flex-wrap gap-3 border-t border-border pt-8">
-        <Button type="submit" loading={pending}>
-          {mode === "create" ? "Videoyu Oluştur" : "Değişiklikleri Kaydet"}
+        <Button type="submit" disabled={busy || coverBusy} loading={pending}>
+          {mode === "create" ? "Klibi Oluştur" : "Değişiklikleri Kaydet"}
         </Button>
         <Button href="/admin/videolar" variant="outline">
           Vazgeç

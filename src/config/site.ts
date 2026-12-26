@@ -26,7 +26,7 @@ export const mainNav: NavItem[] = [
   { label: "Ana Sayfa", href: "/" },
   { label: "Hizmetler", href: "/hizmetler" },
   { label: "Portfolyo", href: "/portfolyo" },
-  { label: "Hakkımızda", href: "/hakkimizda" },
+  { label: "Kliplerimiz", href: "/klipler" },
   { label: "Blog", href: "/blog" },
   { label: "İletişim", href: "/iletisim" },
 ];
@@ -43,6 +43,7 @@ export const footerNav = {
   studio: [
     { label: "Hizmetler", href: "/hizmetler" },
     { label: "Portfolyo", href: "/portfolyo" },
+    { label: "Kliplerimiz", href: "/klipler" },
     { label: "Hakkımızda", href: "/hakkimizda" },
     { label: "Blog", href: "/blog" },
     { label: "İletişim", href: "/iletisim" },
